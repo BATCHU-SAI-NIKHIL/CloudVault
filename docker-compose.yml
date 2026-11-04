@@ -11,6 +11,12 @@ services:
       - ./backend/.env
     volumes:
       - backend-data:/app/data
+    deploy:
+      resources:
+        limits:
+          memory: 480M
+        reservations:
+          memory: 256M
     restart: unless-stopped
 
   frontend:
@@ -19,6 +25,10 @@ services:
       dockerfile: Dockerfile
     ports:
       - "5173:80"
+    deploy:
+      resources:
+        limits:
+          memory: 64M
     depends_on:
       - backend
     restart: unless-stopped
