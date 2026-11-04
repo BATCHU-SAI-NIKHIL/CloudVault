@@ -218,7 +218,11 @@ TOKEN_ENCRYPTION_KEY=your-32-character-secret-key!!!!!
 
 ---
 
-## Project Setup
+## Project Setup (Local Development)
+
+> **Looking for other deployment methods?**
+> - 🐳 **[Docker Deployment Guide](README-DOCKER.md)**
+> - ⚙️ **[Jenkins CI/CD Guide](README-JENKINS.md)**
 
 ### Prerequisites
 - Java 17+
@@ -226,19 +230,19 @@ TOKEN_ENCRYPTION_KEY=your-32-character-secret-key!!!!!
 - Node.js 18+
 - PostgreSQL (optional — H2 used by default)
 
-### Run Backend
+### Run Backend (Spring Boot)
 ```bash
 cd backend
 cp .env.example .env
 # Fill in GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, TOKEN_ENCRYPTION_KEY
 mvn spring-boot:run
-# Backend runs at http://localhost:8080
-# H2 Console available at http://localhost:8080/h2-console
+# Backend runs at http://localhost:9090
+# H2 Console available at http://localhost:9090/h2-console
 ```
 
-### Run Frontend
+### Run Frontend (Vite/React)
 ```bash
-cd frontend  # (project root in this Bolt project)
+cd frontend
 npm install
 npm run dev
 # Frontend runs at http://localhost:5173
